@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-slate-800;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  }
+
+  html.light * {
+    border-color: #e2e8f0;
+  }
+
+  html.light body {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .widget-drag-handle {
+    cursor: grab;
+  }
+
+  .widget-drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(51 65 85) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(51 65 85);
+    border-radius: 2px;
+  }
+
+  .number-transition {
+    transition: all 0.4s ease;
+  }
+
+  .insight-panel {
+    @apply mt-3 p-3 rounded-lg bg-blue-950/40 border border-blue-800/30 text-sm text-blue-200 leading-relaxed;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(51 65 85);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(71 85 105);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184);
+}
+
+html.light .scrollbar-thin {
+  scrollbar-color: rgb(203 213 225) transparent;
+}
+
+html.light .scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgb(203 213 225);
+}
+
+.drag-overlay {
+  opacity: 0.85;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 2px dashed #3b82f6 !important;
+  cursor: grabbing;
+}
+
+@keyframes progress-ring {
+  from {
+    stroke-dashoffset: 283;
+  }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.typing-dot:nth-child(1) { animation: typing-dot 1.2s infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.2s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.2s infinite 0.4s; }
+
+.tick-up { color: #10b981; }
+.tick-down { color: #ef4444; }
